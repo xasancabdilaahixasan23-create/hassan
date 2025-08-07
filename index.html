@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Computer Science College</title>
+<style>
+  /* Reset some basic elements */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Header styles */
+  header {
+    background-color: #004080;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  /* Navigation styles */
+  nav {
+    background-color: #002b5c;
+    box-shadow: inset 0 -2px 5px rgba(255,255,255,0.1);
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  nav ul li {
+    margin: 0 15px;
+  }
+  nav ul li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 18px 20px;
+    border-radius: 8px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    position: relative;
+    user-select: none;
+  }
+  nav ul li a:hover,
+  nav ul li a.active {
+    background-color: #0066cc;
+    color: #fff;
+    box-shadow: 0 0 8px #0066cc;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+    transition: background-color 0.4s ease;
+  }
+  nav ul li a.active::after {
+    background: #00aaff;
+  }
+  /* Main content styles */
+  main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  section {
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 30px 40px;
+    margin-bottom: 60px;
+    display: none;
+    animation: fadeIn 0.8s ease forwards;
+  }
+  section.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  /* Headings */
+  h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: #004080;
+    letter-spacing: 1px;
+  }
+  p, ul {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+  }
+  ul {
+    padding-left: 20px;
+  }
+  ul li {
+    margin-bottom: 12px;
+  }
+  /* Center image */
+  .center-image {
+    text-align: center;
+    margin-top: 30px;
+  }
+  .center-image img {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid #004080;
+    box-shadow: 0 6px 20px rgba(0, 64, 128, 0.3);
+    transition: transform 0.4s ease;
+  }
+  .center-image img:hover {
+    transform: scale(1.05) rotate(2deg);
+  }
+  /* Forms styling */
+  form {
+    max-width: 500px;
+    margin-top: 25px;
+  }
+  form input[type="text"],
+  form input[type="email"],
+  form input[type="tel"],
+  form textarea {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    resize: vertical;
+  }
+  form input[type="text"]:focus,
+  form input[type="email"]:focus,
+  form input[type="tel"]:focus,
+  form textarea:focus {
+    border-color: #004080;
+    box-shadow: 0 0 8px #0066cc;
+    outline: none;
+  }
+  form textarea {
+    min-height: 120px;
+  }
+  form button {
+    background-color: #004080;
+    color: white;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 14px 0;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0, 64, 128, 0.4);
+  }
+  form button:hover {
+    background-color: #0066cc;
+    box-shadow: 0 6px 15px rgba(0, 102, 204, 0.6);
+  }
+  /* Footer styling */
+  footer {
+    background: linear-gradient(90deg, #004080, #0066cc);
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.3);
+  }
+  /* Responsive */
+  @media(max-width: 600px) {
+    main {
+      padding: 20px 15px;
+    }
+    nav ul {
+      flex-direction: column;
+      align-items: center;
+    }
+    nav ul li {
+      margin: 8px 0;
+    }
+    .center-image img {
+      width: 90vw;
+      height: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Computer Science College</h1>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="showSection(event,'home')">Home</a></li>
+      <li><a href="#" onclick="showSection(event,'courses')">Courses</a></li>
+      <li><a href="#" onclick="showSection(event,'register')">Register</a></li>
+      <li><a href="#" onclick="showSection(event,'contact')">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section id="home" class="active">
+    <h2>Welcome!</h2>
+    <p>Welcome to the homepage of Computer Science College. Explore our programs and register now!</p>
+    <div class="center-image">
+      <img src="WhatsApp Image 2025-08-08 at 00.16.15_57db67a7.jpg" alt="My Photo" />
+    </div>
+  </section>
+  <section id="courses">
+    <h2>Our Courses</h2>
+    <ul>
+      <li>Web Development</li>
+      <li>Cyber Security</li>
+      <li>Networking</li>
+      <li>Database Management</li>
+    </ul>
+  </section>
+  <section id="register">
+    <h2>Register Now</h2>
+    <form onsubmit="return registerSubmit(event)">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="tel" id="phone" placeholder="Phone Number" />
+      <button type="submit">Submit Registration</button>
+    </form>
+  </section>
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@computersciencecollege.edu</p>
+    <p>Phone: +252637205372</p>
+    <form onsubmit="return contactSubmit(event)">
+      <input type="text" id="contact-name" placeholder="Your Name" />
+      <input type="email" id="contact-email" placeholder="Your Email" />
+      <textarea id="contact-message" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2025 Ahmed Husein Xadhigle — All Rights Reserved.</p>
+</footer>
+<script>
+  // Function to show one section and hide others
+  function showSection(event, sectionId) {
+    event.preventDefault();
+    // Remove active class from all nav links
+    document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+    // Add active class to clicked link
+    event.target.classList.add('active');
+    // Hide all sections
+    document.querySelectorAll('main section').forEach(sec => {
+      sec.classList.remove('active');
+      sec.style.display = 'none';
+    });
+    // Show the selected section with fade animation
+    const section = document.getElementById(sectionId);
+    section.style.display = 'block';
+    setTimeout(() => section.classList.add('active'), 20);
+  }
+
+  // Sample registration form submit handler
+  function registerSubmit(e) {
+    e.preventDefault();
+    alert("Registration form submitted! Thank you.");
+    e.target.reset();
+    return false;
+  }
+
+  // Sample contact form submit handler
+  function contactSubmit(e) {
+    e.preventDefault();
+    alert("Message sent! We will contact you soon.");
+    e.target.reset();
+    return false;
+  }
+</script>
+</body>
+</html>
